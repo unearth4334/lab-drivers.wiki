@@ -92,7 +92,7 @@ See [Installation Guide](install) for detailed setup instructions including VISA
 - **[Getting Started](getting-started)** - Basic connection patterns and usage patterns
 - **[API Reference](index)** - Detailed documentation for each driver
 - **[Examples](quickstart)** - Code examples for common tasks
-- **[Architecture](architecture)** - Design principles and extension guide
+- **[Architecture](architecture-2)** - Design principles and extension guide
 
 ## Key Concepts
 
@@ -138,7 +138,7 @@ voltage2 = device.measure_voltage(channel=2)
 
 - **Full API Reference**: See [API Documentation](index)
 - **Code Examples**: See [Examples](quickstart)
-- **Architecture Guide**: See [Design & Architecture](architecture)
+- **Architecture Guide**: See [Design & Architecture](architecture-2)
 - **GitHub**: [lab-drivers repository](https://github.com/)
 
 ## License

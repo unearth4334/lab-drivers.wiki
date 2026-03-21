@@ -2,7 +2,7 @@
 
 - [[Home]]
 - [[ARCHITECTURE|ARCHITECTURE]]
-- [[architecture|architecture]]
+- [[architecture-2|architecture-2]]
 - [[dl3021|dl3021]]
 - [[fluke45|fluke45]]
 - [[getting-started|getting-started]]

@@ -241,5 +241,5 @@ export PS310_DEBUG_LEVEL=2
 ## Related
 
 - [Getting Started](getting-started) - Basic patterns
-- [Architecture](architecture) - Design principles
+- [Architecture](architecture-2) - Design principles
 - [Examples](power-supplies) - More power supply examples
