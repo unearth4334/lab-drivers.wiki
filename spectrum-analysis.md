@@ -1,10 +1,10 @@
-_Auto-generated from `docs/` in the main repository. Edit source files, not the Wiki directly._
+_Auto-generated from MkDocs render output in the main repository (including mkdocstrings). Edit source files, not the Wiki directly._
 
 # Spectrum Analysis Examples
 
 ## RSA3030: Basic Sweep
 
-```python
+```
 from lab_drivers.drivers.visa import RSA3030
 
 rsa = RSA3030()
@@ -23,7 +23,7 @@ rsa.disconnect()
 
 ## RSA3030: Peak Search from Trace
 
-```python
+```
 from lab_drivers.drivers.visa import RSA3030
 
 rsa = RSA3030()

@@ -1,10 +1,10 @@
-_Auto-generated from `docs/` in the main repository. Edit source files, not the Wiki directly._
+_Auto-generated from MkDocs render output in the main repository (including mkdocstrings). Edit source files, not the Wiki directly._
 
 # Waveform Generation Examples
 
 ## KS33500B: Single Channel Sine
 
-```python
+```
 from lab_drivers.drivers.visa import KS33500B
 
 wfg = KS33500B()
@@ -21,7 +21,7 @@ wfg.disconnect()
 
 ## KS33500B: Dual Channel Signals
 
-```python
+```
 from lab_drivers.drivers.visa import KS33500B
 
 wfg = KS33500B()

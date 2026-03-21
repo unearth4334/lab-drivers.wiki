@@ -1,4 +1,4 @@
-_Auto-generated from `docs/` in the main repository. Edit source files, not the Wiki directly._
+_Auto-generated from MkDocs render output in the main repository (including mkdocstrings). Edit source files, not the Wiki directly._
 
 # Lab Drivers: Laboratory Instrument Control API
 
@@ -8,12 +8,12 @@ Welcome to **Lab Drivers**, a comprehensive Python framework for controlling sci
 
 Lab Drivers is a device-agnostic Python package that provides standardized interfaces for controlling multiple laboratory instruments including:
 
-- **Power Supplies** - Programmable DC power supplies with voltage and current control
-- **Multimeters** - High-precision digital multimeters and bench meters
-- **Oscilloscopes** - Mixed-signal and digital oscilloscopes
-- **Electronic Loads** - Programmable DC electronic loads
-- **Waveform Generators** - Function and arbitrary waveform generators
-- **Spectrum Analyzers** - RF/microwave spectrum analysis
+* **Power Supplies** - Programmable DC power supplies with voltage and current control
+* **Multimeters** - High-precision digital multimeters and bench meters
+* **Oscilloscopes** - Mixed-signal and digital oscilloscopes
+* **Electronic Loads** - Programmable DC electronic loads
+* **Waveform Generators** - Function and arbitrary waveform generators
+* **Spectrum Analyzers** - RF/microwave spectrum analysis
 
 ## Key Features
 
@@ -23,20 +23,22 @@ Lab Drivers is a device-agnostic Python package that provides standardized inter
 ✅ **Flexible Connectivity** - Serial (RS-232/USB), VISA (USB/Ethernet/GPIB)  
 ✅ **Multi-Channel Support** - Built-in support for multi-channel instruments  
 ✅ **Statistics** - High-precision instruments support statistical readback (mean, std dev, min, max)  
-✅ **Production-Ready** - Comprehensive error handling and colorama-styled console output  
+✅ **Production-Ready** - Comprehensive error handling and colorama-styled console output
 
 ## Supported Devices
 
 ### Serial Drivers (RS-232 / USB)
+
 | Device | Type | Specs |
-|--------|------|-------|
+| --- | --- | --- |
 | [RigolDP711](rigoldp711) | Programmable DC PSU | 0-30V / 0-5A |
 | [KA3010P](ka3010p) | Programmable DC PSU | 0-30V / 0-10A |
 | [FLUKE45](fluke45) | Dual-Display Bench DMM | 4.5-digit, DC/AC, Resistance |
 
 ### VISA Drivers (USB / Ethernet / GPIB)
+
 | Device | Type | Specs |
-|--------|------|-------|
+| --- | --- | --- |
 | [RSA3030](rsa3030) | Spectrum Analyzer | 100 kHz - 3 GHz |
 | [DL3021](dl3021) | Electronic Load | CC/CV/CR/CP, 150W |
 | [StanfordPS310](stanfordps310) | High Voltage PSU | ±1250V, 5mA, GPIB |
@@ -44,7 +46,7 @@ Lab Drivers is a device-agnostic Python package that provides standardized inter
 
 ## Quick Start
 
-```python
+```
 from lab_drivers.drivers.serial import RigolDP711
 from lab_drivers.drivers.visa import DL3021
 
@@ -75,7 +77,7 @@ load.disconnect()
 
 ## Installation
 
-```bash
+```
 # Install with all drivers (serial + VISA)
 pip install -e ".[all]"
 
@@ -88,16 +90,17 @@ See [Installation Guide](install) for detailed setup instructions including VISA
 
 ## Getting Started
 
-- **[Installation Guide](install)** - Complete setup instructions for macOS, Linux, Windows
-- **[Getting Started](getting-started)** - Basic connection patterns and usage patterns
-- **[API Reference](index)** - Detailed documentation for each driver
-- **[Examples](quickstart)** - Code examples for common tasks
-- **[Architecture](architecture-2)** - Design principles and extension guide
+* **[Installation Guide](install)** - Complete setup instructions for macOS, Linux, Windows
+* **[Getting Started](getting-started)** - Basic connection patterns and usage patterns
+* **[API Reference](index)** - Detailed documentation for each driver
+* **[Examples](quickstart)** - Code examples for common tasks
+* **[Architecture](architecture-2)** - Design principles and extension guide
 
 ## Key Concepts
 
 ### Connection Patterns
-```python
+
+```
 # Auto-detection (recommended)
 device = DeviceClass()  # Automatically finds instrument
 
@@ -108,7 +111,8 @@ device = DeviceClass(ip_address="192.168.1.100")  # Ethernet
 ```
 
 ### Measurement Interface
-```python
+
+```
 # Direct measurement methods
 voltage = device.measure_voltage()
 current = device.measure_current()
@@ -119,7 +123,8 @@ stats = device.get("statistics")  # [mean, std, min, max]
 ```
 
 ### Multi-Channel Support
-```python
+
+```
 # Most multi-channel devices use channel parameter
 device.set_voltage(12.0, channel=1)
 device.set_voltage(5.0, channel=2)
@@ -130,16 +135,16 @@ voltage2 = device.measure_voltage(channel=2)
 
 ## System Requirements
 
-- **Python**: 3.9+
-- **OS**: Windows, macOS, Linux
-- **Dependencies**: colorama, numpy, (optional: pyvisa for VISA devices, pyserial for serial devices)
+* **Python**: 3.9+
+* **OS**: Windows, macOS, Linux
+* **Dependencies**: colorama, numpy, (optional: pyvisa for VISA devices, pyserial for serial devices)
 
 ## Support & Documentation
 
-- **Full API Reference**: See [API Documentation](index)
-- **Code Examples**: See [Examples](quickstart)
-- **Architecture Guide**: See [Design & Architecture](architecture-2)
-- **GitHub**: [lab-drivers repository](https://github.com/)
+* **Full API Reference**: See [API Documentation](index)
+* **Code Examples**: See [Examples](quickstart)
+* **Architecture Guide**: See [Design & Architecture](architecture-2)
+* **GitHub**: [lab-drivers repository](https://github.com/)
 
 ## License
 

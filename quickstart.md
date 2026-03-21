@@ -1,4 +1,4 @@
-_Auto-generated from `docs/` in the main repository. Edit source files, not the Wiki directly._
+_Auto-generated from MkDocs render output in the main repository (including mkdocstrings). Edit source files, not the Wiki directly._
 
 # Quick Start Examples
 
@@ -6,7 +6,7 @@ Common patterns for starting with Lab Drivers.
 
 ## Basic Power Supply Control
 
-```python
+```
 from lab_drivers.drivers.serial import RigolDP711
 
 psu = RigolDP711()
@@ -22,7 +22,7 @@ psu.disconnect()
 
 ## Basic Electronic Load Control
 
-```python
+```
 from lab_drivers.drivers.visa import DL3021
 
 load = DL3021()
@@ -38,7 +38,7 @@ load.disconnect()
 
 ## Basic Measurement Loop
 
-```python
+```
 import time
 from lab_drivers.drivers.serial import FLUKE45
 

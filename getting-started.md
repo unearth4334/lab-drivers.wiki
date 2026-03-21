@@ -1,4 +1,4 @@
-_Auto-generated from `docs/` in the main repository. Edit source files, not the Wiki directly._
+_Auto-generated from MkDocs render output in the main repository (including mkdocstrings). Edit source files, not the Wiki directly._
 
 # Getting Started
 
@@ -10,7 +10,7 @@ Learn the basic patterns for using Lab Drivers with any instrument.
 
 Most drivers can automatically detect and connect to instruments with a single line:
 
-```python
+```
 from lab_drivers.drivers.serial import RigolDP711
 
 psu = RigolDP711()  # Auto-detects and connects
@@ -23,7 +23,7 @@ The library will scan available ports/VISA resources and connect to the first ma
 
 If you have multiple instruments or want to specify a specific address:
 
-```python
+```
 # Serial device with explicit COM port
 from lab_drivers.drivers.serial import RigolDP711
 psu = RigolDP711(com_port="/dev/ttyUSB0")
@@ -39,7 +39,7 @@ spectrum = RSA3030(ip_address="192.168.1.100")
 
 ### Connection State Management
 
-```python
+```
 # Check if connected
 if not psu.ser or not psu.ser.is_open:
     psu.connect()
@@ -56,13 +56,15 @@ psu.connect()
 All Lab Drivers follow a consistent interface pattern:
 
 ### Connection Methods
-```python
+
+```
 device.connect(address=None, **kwargs)  # Connect to device
 device.disconnect()                      # Disconnect
 ```
 
 ### Measurement Methods
-```python
+
+```
 # Direct measurement methods (available on most devices)
 voltage = device.measure_voltage()
 current = device.measure_current()
@@ -74,7 +76,8 @@ value = device.get("current")
 ```
 
 ### Configuration Methods
-```python
+
+```
 device.set_voltage(12.5)        # Set voltage
 device.set_current(2.0)         # Set current limit
 device.set_output_state(True)   # Enable/disable output
@@ -83,7 +86,8 @@ device.set_output_state(True)   # Enable/disable output
 ## Working with Measurements
 
 ### Single Measurements
-```python
+
+```
 from lab_drivers.drivers.serial import KA3010P
 
 psu = KA3010P()
@@ -99,7 +103,8 @@ psu.disconnect()
 ```
 
 ### Repeated Measurements
-```python
+
+```
 import time
 
 psu = KA3010P()
@@ -127,7 +132,7 @@ print(f"Avg I: {np.mean(currents):.3f}A")
 
 Some instruments support statistical readback:
 
-```python
+```
 from lab_drivers.drivers.visa import DL3021
 
 load = DL3021()
@@ -148,7 +153,7 @@ load.disconnect()
 
 Devices with multiple channels use the `channel` parameter:
 
-```python
+```
 from lab_drivers.drivers.visa import KS33500B
 
 waveform = KS33500B()
@@ -172,7 +177,7 @@ waveform.disconnect()
 
 ### Connection Errors
 
-```python
+```
 from lab_drivers.drivers.serial import FLUKE45
 
 try:
@@ -184,7 +189,7 @@ except ConnectionError as e:
 
 ### Communication Errors
 
-```python
+```
 from lab_drivers.drivers.visa import StanfordPS310
 
 hvps = StanfordPS310()
@@ -199,7 +204,7 @@ finally:
 
 ### Safe Disconnection
 
-```python
+```
 from lab_drivers.drivers.serial import RigolDP711
 
 psu = RigolDP711()
@@ -216,7 +221,7 @@ finally:
 
 Some drivers support context managers for automatic cleanup:
 
-```python
+```
 from lab_drivers.drivers.serial import RigolDP711
 
 with RigolDP711() as psu:
@@ -234,7 +239,7 @@ with RigolDP711() as psu:
 
 Some instruments support debug logging via environment variables:
 
-```bash
+```
 # StanfordPS310 debug logging levels
 export PS310_DEBUG_LEVEL=2  # 0=silent, 1=errors, 2=all
 python my_script.py
@@ -242,7 +247,7 @@ python my_script.py
 
 ### Print Device Information
 
-```python
+```
 from lab_drivers.drivers.serial import RigolDP711
 
 psu = RigolDP711()
@@ -257,7 +262,7 @@ psu.disconnect()
 
 Lab Drivers uses type hints for IDE autocompletion:
 
-```python
+```
 from lab_drivers.drivers.visa import DL3021
 
 load: DL3021 = DL3021()
@@ -271,6 +276,6 @@ load.disconnect()
 
 ## Next Steps
 
-- **[API Reference](index)** - Explore device-specific APIs and supported commands
-- **[Examples](quickstart)** - See practical code examples for different tasks
-- **[Device Guides](power-supplies)** - Task-specific guides for different device types
+* **[API Reference](index)** - Explore device-specific APIs and supported commands
+* **[Examples](quickstart)** - See practical code examples for different tasks
+* **[Device Guides](power-supplies)** - Task-specific guides for different device types

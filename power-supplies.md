@@ -1,10 +1,10 @@
-_Auto-generated from `docs/` in the main repository. Edit source files, not the Wiki directly._
+_Auto-generated from MkDocs render output in the main repository (including mkdocstrings). Edit source files, not the Wiki directly._
 
 # Power Supply Examples
 
 ## RigolDP711: Set and Verify Output
 
-```python
+```
 from lab_drivers.drivers.serial import RigolDP711
 
 psu = RigolDP711()
@@ -23,7 +23,7 @@ psu.disconnect()
 
 ## KA3010P: Current Limit Behavior
 
-```python
+```
 from lab_drivers.drivers.serial import KA3010P
 
 psu = KA3010P()
@@ -39,7 +39,7 @@ psu.disconnect()
 
 ## StanfordPS310: Safe High-Voltage Sequence
 
-```python
+```
 from lab_drivers.drivers.visa import StanfordPS310
 
 hv = StanfordPS310()

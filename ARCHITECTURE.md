@@ -1,18 +1,18 @@
-_Auto-generated from `docs/` in the main repository. Edit source files, not the Wiki directly._
+_Auto-generated from MkDocs render output in the main repository (including mkdocstrings). Edit source files, not the Wiki directly._
 
 # Architecture
 
 ## Principles
 
-- Hardware communication code lives in driver modules only.
-- Keep orchestration, workflow, UI, and progress display outside this package.
-- Preserve established driver method conventions while improving consistency incrementally.
+* Hardware communication code lives in driver modules only.
+* Keep orchestration, workflow, UI, and progress display outside this package.
+* Preserve established driver method conventions while improving consistency incrementally.
 
 ## Current structure
 
-- `lab_drivers.drivers.visa`: VISA instruments.
-- `lab_drivers.drivers.serial`: serial instruments.
-- `lab_drivers.core`: shared utilities that are not tied to one instrument family.
+* `lab_drivers.drivers.visa`: VISA instruments.
+* `lab_drivers.drivers.serial`: serial instruments.
+* `lab_drivers.core`: shared utilities that are not tied to one instrument family.
 
 ## Extension pattern
 

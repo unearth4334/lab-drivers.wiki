@@ -1,4 +1,4 @@
-_Auto-generated from `docs/` in the main repository. Edit source files, not the Wiki directly._
+_Auto-generated from MkDocs render output in the main repository (including mkdocstrings). Edit source files, not the Wiki directly._
 
 # Architecture & Design Principles
 
@@ -10,7 +10,7 @@ This document describes the design principles, architecture, and extension patte
 
 All drivers implement a consistent interface regardless of transport (serial, VISA) or protocol (SCPI, vendor-specific):
 
-```python
+```
 # Same pattern for all drivers
 device.connect()
 device.disconnect()
@@ -29,8 +29,8 @@ stats = device.get("statistics")
 
 Device logic is separated from communication transport:
 
-- **Serial Drivers**: Handle RS-232 communication via PySerial
-- **VISA Drivers**: Use PyVISA for USB, GPIB, Ethernet
+* **Serial Drivers**: Handle RS-232 communication via PySerial
+* **VISA Drivers**: Use PyVISA for USB, GPIB, Ethernet
 
 Device classes don't expose transport details—they only expose functional interfaces.
 
@@ -38,13 +38,13 @@ Device classes don't expose transport details—they only expose functional inte
 
 All drivers support automatic connection:
 
-```python
+```
 device = DeviceClass()  # Auto-detect
 ```
 
 If auto-detection fails, explicit addressing provides fine-grained control:
 
-```python
+```
 device = DeviceClass(address="GPIB0::10::INSTR")
 device = DeviceClass(com_port="COM3")
 device = DeviceClass(ip_address="192.168.1.100")
@@ -54,7 +54,7 @@ device = DeviceClass(ip_address="192.168.1.100")
 
 Modern Python drivers (RigolDP711, KA3010P, FLUKE45, RSA3030, DL3021, StanfordPS310, KS33500B) use full type hints:
 
-```python
+```
 def set_voltage(self, voltage: float, channel: Optional[int] = None) -> None:
     """Set output voltage."""
     ...
@@ -73,9 +73,9 @@ def measure_current(self) -> float:
 
 Lab Drivers follows semantic versioning with guaranteed API stability within major versions:
 
-- **0.x.y**: Beta phase, frequent API changes
-- **1.x.y**: Stable API, backward-compatible within major version
-- **2.0.0+**: New major version only for breaking changes
+* **0.x.y**: Beta phase, frequent API changes
+* **1.x.y**: Stable API, backward-compatible within major version
+* **2.0.0+**: New major version only for breaking changes
 
 Deprecated features receive a deprecation warning before removal.
 
@@ -116,33 +116,33 @@ lab-drivers/
 
 A minimal driver implements:
 
-```python
+```
 from typing import Optional
 from colorama import Fore, Style
 import pyvisa
 
 class MyDevice:
     """Description of device."""
-    
+
     def __init__(self, auto_connect: bool = True, **kwargs):
         self.resource: Optional[pyvisa.Resource] = None
         self.address: Optional[str] = None
-        
+
         if auto_connect:
             self.connect(**kwargs)
-    
+
     def connect(self, address: Optional[str] = None) -> None:
         """Connect to device."""
         # Find and connect to device
         # Set self.address and self.resource
         pass
-    
+
     def disconnect(self) -> None:
         """Disconnect from device."""
         if self.resource:
             self.resource.close()
             self.resource = None
-    
+
     def get(self, item: str, **kwargs):
         """Generic getter for any measurement/property."""
         if item == "voltage":
@@ -151,20 +151,20 @@ class MyDevice:
             return self._query("*IDN?")
         else:
             raise ValueError(f"Unknown item: {item}")
-    
+
     def measure_voltage(self) -> float:
         """Measure voltage in volts."""
         response = self._query("MEAS:VOLT?")
         return float(response)
-    
+
     def set_voltage(self, voltage: float) -> None:
         """Set voltage in volts."""
         self._write(f"VOLT {voltage}")
-    
+
     def _query(self, command: str) -> str:
         """Send SCPI query and read response."""
         return self.resource.query(command).strip()
-    
+
     def _write(self, command: str) -> None:
         """Send SCPI command."""
         self.resource.write(command)
@@ -176,7 +176,7 @@ class MyDevice:
 
 Serial drivers scan available COM ports:
 
-```python
+```
 import serial.tools.list_ports
 
 ports = serial.tools.list_ports.comports()
@@ -192,7 +192,7 @@ for port in ports:
 
 VISA drivers scan VISA resources:
 
-```python
+```
 import pyvisa
 
 rm = pyvisa.ResourceManager()
@@ -211,7 +211,7 @@ for addr in resources:
 
 Use colorama for styled console output:
 
-```python
+```
 from colorama import Fore, Style, init
 init(autoreset=True)
 
@@ -226,17 +226,17 @@ print(_WARNING_STYLE + "Low voltage detected")
 
 #### Multi-Channel Support
 
-```python
+```
 def set_voltage(self, voltage: float, channel: Optional[int] = None) -> None:
     """Set voltage on specific channel."""
     if channel is None:
         # Default to channel 1 for single-channel devices
         channel = 1
-    
+
     cmd = f"VOLT {voltage}"
     if channel is not None:
         cmd = f"VOLT{channel}:OUT {voltage}"
-    
+
     self._write(cmd)
 ```
 
@@ -244,7 +244,7 @@ def set_voltage(self, voltage: float, channel: Optional[int] = None) -> None:
 
 High-precision instruments provide statistical readback:
 
-```python
+```
 def get(self, item: str, **kwargs):
     if item == "statistics":
         avg = float(self._query("MEAS:VOLT:MEAN?"))
@@ -261,40 +261,37 @@ def get(self, item: str, **kwargs):
 ### Adding a New Driver
 
 1. **Create device class** in appropriate subdirectory:
-   - Serial: `src/lab_drivers/drivers/serial/MyDevice.py`
-   - VISA: `src/lab_drivers/drivers/visa/MyDevice.py`
+2. Serial: `src/lab_drivers/drivers/serial/MyDevice.py`
+3. VISA: `src/lab_drivers/drivers/visa/MyDevice.py`
+4. **Implement standard interface**:
+5. `__init__`, `connect()`, `disconnect()`
+6. `measure_*()` methods for common measurements
+7. `set_*()` methods for configuration
+8. `get(item)` generic interface
+9. **Add to exports** in `src/lab_drivers/drivers/{serial|visa}/__init__.py`:
 
-2. **Implement standard interface**:
-   - `__init__`, `connect()`, `disconnect()`
-   - `measure_*()` methods for common measurements
-   - `set_*()` methods for configuration
-   - `get(item)` generic interface
-
-3. **Add to exports** in `src/lab_drivers/drivers/{serial|visa}/__init__.py`:
-   ```python
+   ```
    from .MyDevice import MyDevice
    __all__ = [...existing..., "MyDevice"]
    ```
-
-4. **Add documentation**:
-   - Module docstring with Features, Basic Usage, Examples
-   - Method docstrings with Args/Returns
-   - Create `docs/api/serial/mydevice.md` (or visa/)
-
-5. **Test**:
-   - Create test file in `tests/test_mydevice.py`
-   - Test with actual hardware if possible
+10. **Add documentation**:
+11. Module docstring with Features, Basic Usage, Examples
+12. Method docstrings with Args/Returns
+13. Create `docs/api/serial/mydevice.md` (or visa/)
+14. **Test**:
+15. Create test file in `tests/test_mydevice.py`
+16. Test with actual hardware if possible
 
 ### Deprecation Policy
 
 To deprecate a feature:
 
 1. Add deprecation warning in the code:
-   ```python
+
+   ```
    import warnings
    warnings.warn("foo() is deprecated, use bar() instead", DeprecationWarning, stacklevel=2)
    ```
-
 2. Document in release notes
 3. Keep deprecated feature working for at least 1 major version
 4. Remove in next major version
@@ -302,28 +299,32 @@ To deprecate a feature:
 ## Design Patterns Used
 
 ### Factory Pattern
+
 Auto-detection uses factory-like pattern to create appropriate device instances.
 
 ### Adapter Pattern
+
 VISA and Serial drivers abstract underlying PyVISA and PySerial APIs.
 
 ### Composition over Inheritance
+
 Current design uses composition (each driver owns resource/connection) rather than inheritance from base class (future enhancement).
 
 ### Dependency Injection
+
 Optional dependencies (pyvisa, pyserial) are installed on-demand via extras.
 
 ## Performance Considerations
 
-- **Connection Caching**: Some drivers cache the last successful VISA address for faster reconnection
-- **Batch Operations**: For high-speed measurements, consider batching via device buffers
-- **Timeout Management**: Drivers use reasonable timeouts for VISA operations (usually 1-5 seconds)
+* **Connection Caching**: Some drivers cache the last successful VISA address for faster reconnection
+* **Batch Operations**: For high-speed measurements, consider batching via device buffers
+* **Timeout Management**: Drivers use reasonable timeouts for VISA operations (usually 1-5 seconds)
 
 ## Testing Strategy
 
 Lab Drivers uses pytest with mock instruments for CI/CD:
 
-```bash
+```
 # Run all tests
 pytest
 
@@ -336,16 +337,16 @@ pytest tests/test_rigoldp711.py
 
 ## Future Enhancements
 
-- [ ] Base device class for shared functionality
-- [ ] Async/await support for high-speed measurements
-- [ ] Caching of measurements for batch operations
-- [ ] Integration with LabVIEW and MATLAB
-- [ ] Web API for remote device access
-- [ ] Data logging and analysis framework
+* Base device class for shared functionality
+* Async/await support for high-speed measurements
+* Caching of measurements for batch operations
+* Integration with LabVIEW and MATLAB
+* Web API for remote device access
+* Data logging and analysis framework
 
 ## References
 
-- [PyVISA Documentation](https://pyvisa.readthedocs.io)
-- [PySerial Documentation](https://pyserial.readthedocs.io)
-- [SCPI Standard](https://www.ivifoundation.org/specifications/default.aspx)
-- [Python Typing Guide](https://docs.python.org/3/library/typing.html)
+* [PyVISA Documentation](https://pyvisa.readthedocs.io)
+* [PySerial Documentation](https://pyserial.readthedocs.io)
+* [SCPI Standard](https://www.ivifoundation.org/specifications/default.aspx)
+* [Python Typing Guide](https://docs.python.org/3/library/typing.html)

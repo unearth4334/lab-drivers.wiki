@@ -1,10 +1,10 @@
-_Auto-generated from `docs/` in the main repository. Edit source files, not the Wiki directly._
+_Auto-generated from MkDocs render output in the main repository (including mkdocstrings). Edit source files, not the Wiki directly._
 
 # Measurement Device Examples
 
 ## FLUKE45: Averaged DC Measurement
 
-```python
+```
 from lab_drivers.drivers.serial import FLUKE45
 
 dmm = FLUKE45()
@@ -14,7 +14,7 @@ dmm.disconnect()
 
 ## DL3021: Load Sweep
 
-```python
+```
 from lab_drivers.drivers.visa import DL3021
 
 load = DL3021()

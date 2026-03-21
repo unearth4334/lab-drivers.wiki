@@ -1,4 +1,4 @@
-_Auto-generated from `docs/` in the main repository. Edit source files, not the Wiki directly._
+_Auto-generated from MkDocs render output in the main repository (including mkdocstrings). Edit source files, not the Wiki directly._
 
 # Installation Guide
 
@@ -6,9 +6,9 @@ Complete step-by-step instructions for installing Lab Drivers on macOS, Linux, a
 
 ## Prerequisites
 
-- **Python 3.9+** (check with `python --version`)
-- **pip** (check with `pip --version`)
-- **git** (optional, for cloning the repository)
+* **Python 3.9+** (check with `python --version`)
+* **pip** (check with `pip --version`)
+* **git** (optional, for cloning the repository)
 
 ## Installation Options
 
@@ -16,7 +16,7 @@ Complete step-by-step instructions for installing Lab Drivers on macOS, Linux, a
 
 Clone the repository and install in editable mode:
 
-```bash
+```
 git clone https://github.com/your-org/lab-drivers.git
 cd lab-drivers
 python -m venv .venv
@@ -26,7 +26,7 @@ pip install -e ".[all]"
 
 ### Option B: Install from PyPI
 
-```bash
+```
 pip install lab-drivers[all]
 ```
 
@@ -34,7 +34,7 @@ pip install lab-drivers[all]
 
 Install only the transport layers you need:
 
-```bash
+```
 # Serial devices only (RigolDP711, KA3010P, FLUKE45)
 pip install -e ".[serial]"
 
@@ -49,7 +49,7 @@ pip install -e "."
 
 ### macOS
 
-```bash
+```
 # 1. Create virtual environment
 python3 -m venv .venv
 source .venv/bin/activate
@@ -67,7 +67,7 @@ pip install -e ".[all]"
 
 ### Linux (Ubuntu/Debian)
 
-```bash
+```
 # 1. Install system dependencies
 sudo apt-get update
 sudo apt-get install python3-venv python3-dev libusb-1.0-0-dev
@@ -95,7 +95,7 @@ sudo usermod -a -G dialout $USER
 
 ### Windows
 
-```bash
+```
 # 1. Create virtual environment
 python -m venv .venv
 .venv\Scripts\activate
@@ -116,7 +116,7 @@ pip install -e ".[all]"
 
 ### Test Serial Device Connection
 
-```python
+```
 from lab_drivers.drivers.serial import RigolDP711
 
 try:
@@ -129,7 +129,7 @@ except Exception as e:
 
 ### Test VISA Device Connection
 
-```python
+```
 from lab_drivers.drivers.visa import DL3021
 
 try:
@@ -142,7 +142,7 @@ except Exception as e:
 
 ### List Available VISA Resources (for VISA devices)
 
-```python
+```
 import pyvisa
 
 rm = pyvisa.ResourceManager()
@@ -155,7 +155,7 @@ print(rm.list_resources())
 
 Some drivers look for environment variables to auto-detect serial ports:
 
-```bash
+```
 # Set COM port for RigolDP711
 export DP711_COM_PORT=/dev/ttyUSB0  # Linux/macOS
 set DP711_COM_PORT=COM3              # Windows
@@ -165,14 +165,14 @@ set DP711_COM_PORT=COM3              # Windows
 
 Some VISA drivers cache the last successful address for faster reconnection:
 
-```bash
+```
 # Disable caching (forces re-scan on next connection)
 export VISA_ADDRESS_CACHE=0
 ```
 
 ## Upgrading
 
-```bash
+```
 # Upgrade to latest version
 pip install --upgrade lab-drivers[all]
 
@@ -182,7 +182,7 @@ pip install lab-drivers[all]==0.2.0
 
 ## Uninstalling
 
-```bash
+```
 pip uninstall lab-drivers
 ```
 
@@ -191,20 +191,22 @@ pip uninstall lab-drivers
 ### "ModuleNotFoundError: No module named 'pyvisa'"
 
 **Solution:** Install VISA support:
-```bash
+
+```
 pip install "lab-drivers[visa]"
 ```
 
 ### "ModuleNotFoundError: No module named 'serial'"
 
 **Solution:** Install serial support:
-```bash
+
+```
 pip install "lab-drivers[serial]"
 ```
 
 ### "No instrument found"
 
-**Solution:** 
+**Solution:**
 1. Check physical connections (USB cable, network, GPIB adapter)
 2. Test manually with `ResourceManager` or serial port monitor
 3. Try explicit addressing instead of auto-detection
@@ -213,7 +215,8 @@ pip install "lab-drivers[serial]"
 ### "Permission denied" (Linux/macOS)
 
 **Solution:**
-```bash
+
+```
 # For serial ports (Linux)
 sudo usermod -a -G dialout $USER
 
@@ -230,6 +233,6 @@ sudo usermod -a -G dialout $USER
 
 ## Next Steps
 
-- **[Getting Started](getting-started)** - Learn basic connection patterns
-- **[API Reference](index)** - Explore device-specific APIs
-- **[Examples](quickstart)** - See code examples for common tasks
+* **[Getting Started](getting-started)** - Learn basic connection patterns
+* **[API Reference](index)** - Explore device-specific APIs
+* **[Examples](quickstart)** - See code examples for common tasks
