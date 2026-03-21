@@ -30,17 +30,17 @@ Lab Drivers is a device-agnostic Python package that provides standardized inter
 ### Serial Drivers (RS-232 / USB)
 | Device | Type | Specs |
 |--------|------|-------|
-| [RigolDP711](api/serial/rigoldp711) | Programmable DC PSU | 0-30V / 0-5A |
-| [KA3010P](api/serial/ka3010p) | Programmable DC PSU | 0-30V / 0-10A |
-| [FLUKE45](api/serial/fluke45) | Dual-Display Bench DMM | 4.5-digit, DC/AC, Resistance |
+| [RigolDP711](rigoldp711) | Programmable DC PSU | 0-30V / 0-5A |
+| [KA3010P](ka3010p) | Programmable DC PSU | 0-30V / 0-10A |
+| [FLUKE45](fluke45) | Dual-Display Bench DMM | 4.5-digit, DC/AC, Resistance |
 
 ### VISA Drivers (USB / Ethernet / GPIB)
 | Device | Type | Specs |
 |--------|------|-------|
-| [RSA3030](api/visa/rsa3030) | Spectrum Analyzer | 100 kHz - 3 GHz |
-| [DL3021](api/visa/dl3021) | Electronic Load | CC/CV/CR/CP, 150W |
-| [StanfordPS310](api/visa/stanfordps310) | High Voltage PSU | ±1250V, 5mA, GPIB |
-| [KS33500B](api/visa/ks33500b) | Waveform Generator | Dual Channel, 1μHz - 30MHz |
+| [RSA3030](rsa3030) | Spectrum Analyzer | 100 kHz - 3 GHz |
+| [DL3021](dl3021) | Electronic Load | CC/CV/CR/CP, 150W |
+| [StanfordPS310](stanfordps310) | High Voltage PSU | ±1250V, 5mA, GPIB |
+| [KS33500B](ks33500b) | Waveform Generator | Dual Channel, 1μHz - 30MHz |
 
 ## Quick Start
 
@@ -90,8 +90,8 @@ See [Installation Guide](install) for detailed setup instructions including VISA
 
 - **[Installation Guide](install)** - Complete setup instructions for macOS, Linux, Windows
 - **[Getting Started](getting-started)** - Basic connection patterns and usage patterns
-- **[API Reference](api/index)** - Detailed documentation for each driver
-- **[Examples](examples/quickstart)** - Code examples for common tasks
+- **[API Reference](index)** - Detailed documentation for each driver
+- **[Examples](quickstart)** - Code examples for common tasks
 - **[Architecture](architecture)** - Design principles and extension guide
 
 ## Key Concepts
@@ -136,8 +136,8 @@ voltage2 = device.measure_voltage(channel=2)
 
 ## Support & Documentation
 
-- **Full API Reference**: See [API Documentation](api/index)
-- **Code Examples**: See [Examples](examples/quickstart)
+- **Full API Reference**: See [API Documentation](index)
+- **Code Examples**: See [Examples](quickstart)
 - **Architecture Guide**: See [Design & Architecture](architecture)
 - **GitHub**: [lab-drivers repository](https://github.com/)
 

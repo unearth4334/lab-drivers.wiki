@@ -216,5 +216,5 @@ dmm.disconnect()
 ## Related
 
 - [KA3010P](ka3010p) - Power supply with measurement
-- [Examples](../../examples/measurement-devices) - More measurement examples
-- [Getting Started](../../getting-started) - Basic patterns
+- [Examples](measurement-devices) - More measurement examples
+- [Getting Started](getting-started) - Basic patterns

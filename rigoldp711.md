@@ -139,5 +139,5 @@ psu.disconnect()
 ## Related
 
 - [KA3010P](ka3010p) - Alternative 0-30V/0-10A power supply
-- [Getting Started](../../getting-started) - Basic patterns
-- [Examples](../../examples/power-supplies) - More power supply examples
+- [Getting Started](getting-started) - Basic patterns
+- [Examples](power-supplies) - More power supply examples

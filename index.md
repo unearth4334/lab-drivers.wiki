@@ -8,18 +8,18 @@ Complete API documentation for all supported laboratory instruments.
 
 | Driver | Device Type | Key Features |
 |--------|-------------|--------------|
-| [RigolDP711](serial/rigoldp711) | Programmable DC PSU | 0-30V / 0-5A, RS-232, type hints |
-| [KA3010P](serial/ka3010p) | Programmable DC PSU | 0-30V / 0-10A, RS-232, full docstrings |
-| [FLUKE45](serial/fluke45) | Bench Multimeter | 4.5-digit DMM, dual-display, type hints |
+| [RigolDP711](rigoldp711) | Programmable DC PSU | 0-30V / 0-5A, RS-232, type hints |
+| [KA3010P](ka3010p) | Programmable DC PSU | 0-30V / 0-10A, RS-232, full docstrings |
+| [FLUKE45](fluke45) | Bench Multimeter | 4.5-digit DMM, dual-display, type hints |
 
 ## VISA Drivers (USB/Ethernet/GPIB)
 
 | Driver | Device Type | Key Features |
 |--------|-------------|--------------|
-| [RSA3030](visa/rsa3030) | Spectrum Analyzer | 100 kHz-3 GHz, link-local discovery, auto-detect |
-| [DL3021](visa/dl3021) | Electronic Load | CC/CV/CR/CP modes, 150W, type hints |
-| [StanfordPS310](visa/stanfordps310) | High Voltage PSU | ±1250V, GPIB, glitch filtering, debug logging |
-| [KS33500B](visa/ks33500b) | Waveform Generator | Dual channel, 1μHz-30MHz, modulation support |
+| [RSA3030](rsa3030) | Spectrum Analyzer | 100 kHz-3 GHz, link-local discovery, auto-detect |
+| [DL3021](dl3021) | Electronic Load | CC/CV/CR/CP modes, 150W, type hints |
+| [StanfordPS310](stanfordps310) | High Voltage PSU | ±1250V, GPIB, glitch filtering, debug logging |
+| [KS33500B](ks33500b) | Waveform Generator | Dual channel, 1μHz-30MHz, modulation support |
 
 ## Standard Interface
 
@@ -107,5 +107,5 @@ Format varies by instrument:
 
 ## Next Steps
 
-- **[Getting Started](../getting-started)** - Basic usage patterns
-- **[Examples](../examples/quickstart)** - Code examples for common tasks
+- **[Getting Started](getting-started)** - Basic usage patterns
+- **[Examples](quickstart)** - Code examples for common tasks

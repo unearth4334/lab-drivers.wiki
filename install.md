@@ -231,5 +231,5 @@ sudo usermod -a -G dialout $USER
 ## Next Steps
 
 - **[Getting Started](getting-started)** - Learn basic connection patterns
-- **[API Reference](api/index)** - Explore device-specific APIs
-- **[Examples](examples/quickstart)** - See code examples for common tasks
+- **[API Reference](index)** - Explore device-specific APIs
+- **[Examples](quickstart)** - See code examples for common tasks

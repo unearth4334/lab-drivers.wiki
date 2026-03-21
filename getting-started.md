@@ -271,6 +271,6 @@ load.disconnect()
 
 ## Next Steps
 
-- **[API Reference](api/index)** - Explore device-specific APIs and supported commands
-- **[Examples](examples/quickstart)** - See practical code examples for different tasks
-- **[Device Guides](examples/power-supplies)** - Task-specific guides for different device types
+- **[API Reference](index)** - Explore device-specific APIs and supported commands
+- **[Examples](quickstart)** - See practical code examples for different tasks
+- **[Device Guides](power-supplies)** - Task-specific guides for different device types
