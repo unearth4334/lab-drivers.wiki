@@ -17,4 +17,5 @@
 - [[rigolds7034|rigolds7034]]
 - [[rsa3030|rsa3030]]
 - [[stanfordps310|stanfordps310]]
+- [[tektronixmso4|tektronixmso4]]
 - [[u1233a|u1233a]]
