@@ -6,6 +6,7 @@
 - [[dp832|dp832]]
 - [[fluke45|fluke45]]
 - [[index|index]]
+- [[install-instructions|install-instructions]]
 - [[install|install]]
 - [[ka3010p|ka3010p]]
 - [[keysight34460a|keysight34460a]]

@@ -6,7 +6,7 @@ This site is a concise API reference for bench drivers.
 
 ## Fast path
 
-1. Install dependencies from [Installation](install).
+1. Install dependencies from [Install Instructions](install-instructions).
 2. Open [API Reference](index).
 3. Pick a driver and use the generated class/method docs.
 
