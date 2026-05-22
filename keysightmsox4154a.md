@@ -16,6 +16,175 @@ Connect to oscilloscope.
 Accepts a VISA resource string (`address`), a bare IP address (`ip`),
 or neither — in which case USB resources are scanned automatically.
 
+### `get_channel_config(channel)`
+
+Return the full configuration of a single analog channel.
+
+Issues a sequence of `:CHANnel<N>:…?` queries and packs the results
+into a typed dictionary suitable for recording alongside a waveform or
+screenshot. Any individual query that the instrument rejects is
+reported as `None` rather than raising.
+
+Args:
+channel: Analog channel index in `1`–`4`.
+
+Returns:
+Dictionary with the following keys (values may be `None` if the
+instrument does not support a particular query):
+
+```
+- ``"channel"``: ``int`` — the queried channel number.
+- ``"source"``: ``str`` — canonical source name (``"CHAN1"`` etc.).
+- ``"display"``: ``bool`` — whether the trace is on.
+- ``"coupling"``: ``str`` — ``"AC"`` or ``"DC"``.
+- ``"impedance"``: ``str`` — ``"ONEM"`` (1 MΩ) or ``"FIFT"`` (50 Ω).
+- ``"bw_limit"``: ``bool`` — 25 MHz bandwidth limit on/off.
+- ``"invert"``: ``bool`` — trace inversion on/off.
+- ``"vernier"``: ``bool`` — fine vertical scaling on/off.
+- ``"scale_v_per_div"``: ``float`` — vertical scale, V/div.
+- ``"offset_v"``: ``float`` — vertical offset, volts.
+- ``"range_v"``: ``float`` — full-screen vertical range, volts.
+- ``"probe_attenuation"``: ``float`` — probe ratio (e.g. ``10.0``).
+- ``"probe_skew_s"``: ``float`` — per-channel skew, seconds.
+- ``"units"``: ``str`` — ``"VOLT"`` or ``"AMP"``.
+- ``"label"``: ``str`` — user-assigned channel label.
+```
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If `channel` is not in 1-4.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> cfg = scope.get\_channel\_config(1)
+>>> cfg["scale\_v\_per\_div"], cfg["coupling"]
+(0.5, 'DC')
+
+### `get_timebase_config()`
+
+Return the current horizontal (timebase) configuration.
+
+Returns:
+Dictionary with keys (values may be `None` on unsupported queries):
+
+```
+- ``"scale_s_per_div"``: ``float`` — horizontal scale, s/div.
+- ``"position_s"``: ``float`` — horizontal position, seconds.
+- ``"range_s"``: ``float`` — full-screen time span (10 × scale).
+- ``"reference"``: ``str`` — ``"LEFT"``, ``"CENT"`` or ``"RIGH"``.
+- ``"mode"``: ``str`` — ``"MAIN"``, ``"WIND"``, ``"XY"``, ``"ROLL"``.
+```
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.get\_timebase\_config()["scale\_s\_per\_div"]
+1e-06
+
+### `get_trigger_config()`
+
+Return the current trigger configuration.
+
+Covers the common Edge-trigger fields (the default and most-used
+trigger mode on the MSOX4154A). For non-edge modes, `mode` will
+reflect the actual setting and the edge-specific fields fall back to
+`None` when the instrument rejects them.
+
+Returns:
+Dictionary with keys (values may be `None` on unsupported queries):
+
+```
+- ``"mode"``: ``str`` — ``"EDGE"``, ``"GLIT"``, ``"PATT"``, etc.
+- ``"sweep"``: ``str`` — ``"AUTO"`` or ``"NORM"``.
+- ``"holdoff_s"``: ``float`` — trigger holdoff, seconds.
+- ``"level_v"``: ``float`` — current trigger level, volts.
+- ``"source"``: ``str`` — edge-trigger source (e.g. ``"CHAN1"``).
+- ``"slope"``: ``str`` — ``"POS"``, ``"NEG"``, ``"EITH"``, ``"ALT"``.
+- ``"coupling"``: ``str`` — edge-trigger coupling.
+- ``"reject"``: ``str`` — high/low-frequency reject (``"OFF"``/``"LF"``/``"HF"``).
+- ``"noise_reject"``: ``bool`` — noise-reject enable.
+```
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> trig = scope.get\_trigger\_config()
+>>> trig["mode"], trig["source"], trig["level\_v"]
+('EDGE', 'CHAN1', 1.5)
+
+### `get_acquisition_config()`
+
+Return the current acquisition configuration.
+
+Returns:
+Dictionary with keys (values may be `None` on unsupported queries):
+
+```
+- ``"type"``: ``str`` — ``"NORM"``, ``"AVER"``, ``"HRES"``, ``"PEAK"``.
+- ``"mode"``: ``str`` — ``"RTIM"`` (real time) or ``"SEGM"``.
+- ``"sample_rate_hz"``: ``float`` — current acquisition sample rate.
+- ``"points"``: ``int`` — record length.
+- ``"count"``: ``int`` — averaging count (relevant for type=AVER).
+- ``"complete_pct"``: ``float`` — acquisition-complete threshold.
+- ``"running"``: ``bool`` — whether acquisition is currently armed.
+```
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> acq = scope.get\_acquisition\_config()
+>>> acq["type"], acq["sample\_rate\_hz"]
+('NORM', 5e9)
+
+### `get_metadata(channels=None)`
+
+Return a comprehensive snapshot of instrument state for archival.
+
+Aggregates the per-channel, timebase, trigger, and acquisition
+configurations into a single dictionary intended to be saved alongside
+a captured waveform or screenshot for later analysis. Also includes
+the instrument `*IDN?` string, the VISA address, and a UTC ISO-8601
+timestamp.
+
+Args:
+channels: List of analog channels to include (each in 1-4). When
+`None` (default), only channels whose `:CHANnel<N>:DISPlay?`
+query returns true are included. Pass `[1, 2, 3, 4]` to
+snapshot every analog input unconditionally.
+
+Returns:
+Dictionary with the following structure::
+
+```
+    {
+        "idn": str,                 # *IDN? response
+        "address": str | None,      # VISA resource string
+        "timestamp_iso": str,       # UTC ISO-8601, e.g. "2026-05-22T18:42:01Z"
+        "timebase":    {...},       # see get_timebase_config()
+        "trigger":     {...},       # see get_trigger_config()
+        "acquisition": {...},       # see get_acquisition_config()
+        "channels":    {1: {...}, 2: {...}},  # see get_channel_config()
+    }
+```
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> meta = scope.get\_metadata()
+>>> sorted(meta.keys())
+['acquisition', 'address', 'channels', 'idn', 'timebase', 'timestamp\_iso', 'trigger']
+>>> meta = scope.get\_metadata(channels=[1, 2])
+>>> sorted(meta["channels"].keys())
+[1, 2]
+
 ### `save_screenshot(filename, inksaver=False)`
 
 Capture the oscilloscope screen and save it to a PNG file.
@@ -73,7 +242,7 @@ with open("screen.png", "wb") as f:
     f.write(png_bytes)
 ```
 
-### `get_waveform(channel=None, *, source=None, points=None, points_mode='RAW', fmt='BYTE', include_time=True, scaled=True, stop_during_read=False, debug=False)`
+### `get_waveform(channel=None, *, source=None, points=None, points_mode='RAW', fmt='BYTE', include_time=True, scaled=True, include_config=False, stop_during_read=False, debug=False)`
 
 Download a waveform from the oscilloscope and return it as a dict.
 
@@ -103,6 +272,11 @@ computed from the preamble. When `False`, `"t"` is
 scaled: When `True` (binary formats only), convert raw codes to
 volts using the preamble. When `False`, return raw integer
 codes. Ignored for ASCII format (already scaled).
+include\_config: When `True`, attach instrument-state metadata to
+the returned `meta` dict: `meta["channel_config"]` holds
+the result of :meth:`get_channel_config` for the resolved
+analog channel (omitted for non-analog sources), and
+`meta["system"]` holds `{"timebase", "trigger", "acquisition"}`.
 stop\_during\_read: When `True`, issue `:STOP` before reading
 and restore the prior run state after, so the buffer cannot
 change mid-transfer.
@@ -142,7 +316,7 @@ True
 >>> isinstance(raw["y"][0], int)
 True
 
-### `get_waveforms(channels, *, points=None, points_mode='RAW', fmt='BYTE', include_time=True, scaled=True, stop_during_read=True)`
+### `get_waveforms(channels, *, points=None, points_mode='RAW', fmt='BYTE', include_time=True, scaled=True, include_config=False, stop_during_read=True)`
 
 Download waveforms from multiple analog channels in a single batch.
 
