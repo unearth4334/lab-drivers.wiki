@@ -2,16 +2,19 @@ _Auto-generated from MkDocs render output in the main repository (including mkdo
 
 # KeysightMSOX4154A
 
-## `lab_drivers.drivers.visa.KeysightMSOX4154A.KeysightMSOX4154A(auto_connect=True, timeout_ms=20000, chunk_size=102400)`
+## `lab_drivers.drivers.visa.KeysightMSOX4154A.KeysightMSOX4154A(auto_connect=True, ip=None, timeout_ms=20000, chunk_size=102400)`
 
 Keysight MSOX4154A mixed-signal oscilloscope driver.
 
 VISA-backed driver providing connection management, waveform retrieval, and
 scope configuration helpers for test automation.
 
-### `connect(address=None)`
+### `connect(address=None, ip=None)`
 
-Connect to oscilloscope. If address provided, connect to specific address. Otherwise auto-detect.
+Connect to oscilloscope.
+
+Accepts a VISA resource string (`address`), a bare IP address (`ip`),
+or neither — in which case USB resources are scanned automatically.
 
 ### `save_screenshot(filename, inksaver=False)`
 
@@ -70,13 +73,108 @@ with open("screen.png", "wb") as f:
     f.write(png_bytes)
 ```
 
-### `get_waveform(source='CHAN1', points_mode='RAW', points=None, stop_during_read=True, debug=False)`
+### `get_waveform(channel=None, *, source=None, points=None, points_mode='RAW', fmt='BYTE', include_time=True, scaled=True, stop_during_read=False, debug=False)`
 
-Returns (t\_seconds, volts, meta) using the scope's actual timebase.
-- source: e.g., "CHAN1"
-- points\_mode: "RAW" (acquisition memory) or "NORMal"/"MAX" etc.
-- points: optional decimation point count
-- stop\_during\_read: stop acquisition to avoid buffer changing mid-read
+Download a waveform from the oscilloscope and return it as a dict.
+
+Accepts either an integer `channel` (1-4, for analog inputs) or an
+explicit `source` string (e.g. `"CHAN1"`, `"DIG0"`, `"MATH"`,
+`"FUNC1"`). Exactly one of the two must be provided. Supports
+`BYTE` / `WORD` / `ASCII` transfer formats and lets callers opt
+out of time-axis generation or scaling for raw-acquisition workflows.
+
+Args:
+channel: Analog channel index (1, 2, 3, or 4). Mutually exclusive
+with `source`. Defaults to channel 1 if neither is given.
+source: Explicit waveform source string. Use for non-analog
+sources such as `"DIG0"`-`"DIG15"`, `"MATH"`, `"FFT"`,
+or `"FUNC1"`/`"FUNC2"`.
+points: Optional decimation point count. If `None`, the
+instrument's currently configured point count is used.
+points\_mode: `:WAVeform:POINts:MODE` selection. Typical values
+are `"RAW"` (acquisition memory), `"NORMal"`, or
+`"MAXimum"`.
+fmt: Waveform transfer format. One of `"BYTE"` (8-bit binary,
+default and fastest), `"WORD"` (16-bit binary), or
+`"ASCII"` (comma-separated scaled floats).
+include\_time: When `True`, generate and return a time axis
+computed from the preamble. When `False`, `"t"` is
+`None` (skip generation for large captures).
+scaled: When `True` (binary formats only), convert raw codes to
+volts using the preamble. When `False`, return raw integer
+codes. Ignored for ASCII format (already scaled).
+stop\_during\_read: When `True`, issue `:STOP` before reading
+and restore the prior run state after, so the buffer cannot
+change mid-transfer.
+debug: When `True`, print a one-line summary of the transfer.
+
+Returns:
+Dictionary with keys:
+
+```
+- ``"t"``: ``list[float]`` time samples in seconds, or ``None``
+  when ``include_time=False``.
+- ``"y"``: ``list[float]`` voltage samples (or raw codes if
+  ``scaled=False`` with a binary format).
+- ``"meta"``: ``dict`` containing the parsed preamble (``xincr``,
+  ``xorig``, ``xref``, ``yincr``, ``yorig``, ``yref``, ``points``,
+  ``count``, ``format``, ``type``) plus ``source``, ``channel``,
+  ``npoints``, ``dt_s``, ``sample_rate_hz``, ``t_start_s``,
+  ``t_stop_s``, and the resolved ``scaled`` / ``format`` settings.
+```
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If both `channel` and `source` are given, if
+`channel` is not in 1-4, or if `fmt` is unknown.
+RuntimeError: If the instrument returns an unparseable preamble
+or the VISA transfer fails.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> wf = scope.get\_waveform(1, points=10\_000)
+>>> len(wf["y"]), wf["meta"]["sample\_rate\_hz"]
+(10000, 5e9)
+>>> wf = scope.get\_waveform(source="DIG0", include\_time=False)
+>>> wf["t"] is None
+True
+>>> raw = scope.get\_waveform(2, fmt="WORD", scaled=False)
+>>> isinstance(raw["y"][0], int)
+True
+
+### `get_waveforms(channels, *, points=None, points_mode='RAW', fmt='BYTE', include_time=True, scaled=True, stop_during_read=True)`
+
+Download waveforms from multiple analog channels in a single batch.
+
+Stops the acquisition (when `stop_during_read=True` and the scope is
+currently running) so that all returned channels are captured from the
+same trigger event, then restores the prior run state.
+
+Args:
+channels: Iterable of analog channel indices (each in 1-4).
+points: Forwarded to :meth:`get_waveform`.
+points\_mode: Forwarded to :meth:`get_waveform`.
+fmt: Forwarded to :meth:`get_waveform`.
+include\_time: Forwarded to :meth:`get_waveform`.
+scaled: Forwarded to :meth:`get_waveform`.
+stop\_during\_read: When `True`, issue `:STOP` before reading and
+`:RUN` after, so the buffer cannot change mid-transfer.
+
+Returns:
+Dictionary keyed by channel index, mapping each to the dict
+returned by :meth:`get_waveform`.
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If any channel is not in 1-4 or `fmt` is unknown.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> wfs = scope.get\_waveforms([1, 2], points=5000)
+>>> sorted(wfs.keys())
+[1, 2]
+>>> wfs[1]["meta"]["sample\_rate\_hz"] == wfs[2]["meta"]["sample\_rate\_hz"]
+True
 
 ### `setup_measurements(channel='CHAN1')`
 

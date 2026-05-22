@@ -14,7 +14,7 @@ The simplest way to install `lab-drivers` into any project environment is direct
 Replace `v0.1.0` with the [latest tagged release](https://github.com/unearth4334/lab-drivers/releases) if a newer version is available.
 
 ```
-pip install "lab-drivers[all] @ git+https://github.com/unearth4334/lab-drivers.git@v0.1.3"
+pip install "lab-drivers[all] @ git+https://github.com/unearth4334/lab-drivers.git@v0.1.4"
 ```
 
 ## Add as a project dependency
@@ -24,14 +24,14 @@ pip install "lab-drivers[all] @ git+https://github.com/unearth4334/lab-drivers.g
 ```
 [project]
 dependencies = [
-  "lab-drivers[all] @ git+https://github.com/unearth4334/lab-drivers.git@v0.1.3",
+  "lab-drivers[all] @ git+https://github.com/unearth4334/lab-drivers.git@v0.1.4",
 ]
 ```
 
 **`requirements.txt`:**
 
 ```
-lab-drivers[all] @ git+https://github.com/unearth4334/lab-drivers.git@v0.1.3
+lab-drivers[all] @ git+https://github.com/unearth4334/lab-drivers.git@v0.1.4
 ```
 
 Then install normally:
