@@ -21,6 +21,7 @@ This section is intentionally minimal and generated from source docstrings.
 | RigolDS7034 | `lab_drivers.drivers.visa.RigolDS7034.RigolDS7034` | [RigolDS7034](rigolds7034) |
 | RSA3030 | `lab_drivers.drivers.visa.RSA3030.RSA3030` | [RSA3030](rsa3030) |
 | StanfordPS310 | `lab_drivers.drivers.visa.StanfordPS310.StanfordPS310` | [StanfordPS310](stanfordps310) |
+| TektronixMSO4 | `lab_drivers.drivers.visa.TektronixMSO4.TektronixMSO4` | [TektronixMSO4](tektronixmso4) |
 | U1233A | `lab_drivers.drivers.serial.U1233A.U1233A` | [U1233A](u1233a) |
 
 ## Quick usage
