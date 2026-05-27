@@ -2,7 +2,7 @@ _Auto-generated from MkDocs render output in the main repository (including mkdo
 
 # Lab Drivers Reference
 
-`v0.2.0` — Reusable Python drivers for VISA and serial lab instruments.
+`v0.2.2` — Reusable Python drivers for VISA and serial lab instruments.
 
 ## Fast path
 
@@ -24,6 +24,7 @@ _Auto-generated from MkDocs render output in the main repository (including mkdo
 | [KS33500B](ks33500b) | VISA | Waveform generator |
 | [RigolDP711](rigoldp711) | Serial | DC power supply |
 | [RigolDP832](rigoldp832) | VISA | DC power supply |
+| [RigolDS1054Z](rigolds1054z) | VISA | Digital oscilloscope |
 | [RigolDS7034](rigolds7034) | VISA | Digital oscilloscope |
 | [RSA3030](rsa3030) | VISA | Spectrum analyser |
 | [StanfordPS310](stanfordps310) | VISA | HV power supply |

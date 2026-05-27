@@ -14,6 +14,7 @@
 - [[ks33500b|ks33500b]]
 - [[rigoldp711|rigoldp711]]
 - [[rigoldp832|rigoldp832]]
+- [[rigolds1054z|rigolds1054z]]
 - [[rigolds7034|rigolds7034]]
 - [[rsa3030|rsa3030]]
 - [[stanfordps310|stanfordps310]]
