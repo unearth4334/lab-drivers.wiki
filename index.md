@@ -14,6 +14,7 @@ This section is intentionally minimal and generated from source docstrings.
 | FLUKE45 | `lab_drivers.drivers.serial.FLUKE45.FLUKE45` | [FLUKE45](fluke45) |
 | KA3010P | `lab_drivers.drivers.serial.KA3010P.KA3010P` | [KA3010P](ka3010p) |
 | KS33500B | `lab_drivers.drivers.visa.KS33500B.KS33500B` | [KS33500B](ks33500b) |
+| KeysightEL34143A | `lab_drivers.drivers.visa.KeysightEL34143A.KeysightEL34143A` | [KeysightEL34143A](keysightel34143a) |
 | Keysight34460A | `lab_drivers.drivers.visa.Keysight34460A.Keysight34460A` | [Keysight34460A](keysight34460a) |
 | KeysightMSOX4154A | `lab_drivers.drivers.visa.KeysightMSOX4154A.KeysightMSOX4154A` | [KeysightMSOX4154A](keysightmsox4154a) |
 | RigolDP711 | `lab_drivers.drivers.serial.RigolDP711.RigolDP711` | [RigolDP711](rigoldp711) |

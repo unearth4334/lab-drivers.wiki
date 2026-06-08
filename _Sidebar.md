@@ -10,6 +10,7 @@
 - [[install|install]]
 - [[ka3010p|ka3010p]]
 - [[keysight34460a|keysight34460a]]
+- [[keysightel34143a|keysightel34143a]]
 - [[keysightmsox4154a|keysightmsox4154a]]
 - [[ks33500b|ks33500b]]
 - [[rigoldp711|rigoldp711]]
