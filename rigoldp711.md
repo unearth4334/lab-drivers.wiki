@@ -47,11 +47,13 @@ Retrieve a measurement value by item name.
 
 Args:
 item: Measurement selector. Supported values are `"CURR"`, `"CURRENT"`,
-`"VOLT"`, and `"VOLTAGE"` (case-insensitive).
+`"VOLT"`, `"VOLTAGE"`, `"OUTP"`, and `"OUTPUT"`
+(case-insensitive).
 channel: Unused placeholder for API compatibility.
 
 Returns:
-Measurement value in base SI units (A or V).
+Measurement value in base SI units (A or V), or `1.0`/`0.0`
+for output enabled/disabled.
 
 Raises:
 ValueError: If `item` is not supported.
@@ -94,6 +96,34 @@ ConnectionError: If the device is not connected.
 
 Example:
 >>> psu.set\_current(1.5)
+
+### `get_voltage_setpoint()`
+
+Read back the programmed voltage setpoint.
+
+Returns:
+Voltage setpoint in volts.
+
+Raises:
+ValueError: If the returned value cannot be parsed.
+ConnectionError: If the device is not connected.
+
+Example:
+>>> vset = psu.get\_voltage\_setpoint()
+
+### `get_current_setpoint()`
+
+Read back the programmed current limit setpoint.
+
+Returns:
+Current limit setpoint in amperes.
+
+Raises:
+ValueError: If the returned value cannot be parsed.
+ConnectionError: If the device is not connected.
+
+Example:
+>>> iset = psu.get\_current\_setpoint()
 
 ### `measure_voltage()`
 
@@ -138,6 +168,28 @@ ConnectionError: If the device is not connected.
 
 Example:
 >>> psu.set\_output\_state(True)
+
+### `get_output_state()`
+
+Read back whether the output is enabled.
+
+Returns:
+`True` when output is enabled, `False` when disabled.
+
+Raises:
+ValueError: If the instrument returns an unexpected output-state value.
+ConnectionError: If the device is not connected.
+
+Example:
+>>> is\_on = psu.get\_output\_state()
+
+### `enable_output()`
+
+Enable output power (alias for :meth:`turn_on`).
+
+### `disable_output()`
+
+Disable output power (alias for :meth:`turn_off`).
 
 ### `turn_on()`
 
