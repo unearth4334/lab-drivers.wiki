@@ -1,6 +1,7 @@
 # Documentation
 
 - [[Home]]
+- [[bk4055b|bk4055b]]
 - [[dl3021|dl3021]]
 - [[dmm6500|dmm6500]]
 - [[dp832|dp832]]

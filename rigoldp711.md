@@ -47,13 +47,11 @@ Retrieve a measurement value by item name.
 
 Args:
 item: Measurement selector. Supported values are `"CURR"`, `"CURRENT"`,
-`"VOLT"`, `"VOLTAGE"`, `"OUTP"`, and `"OUTPUT"`
-(case-insensitive).
+`"VOLT"`, and `"VOLTAGE"` (case-insensitive).
 channel: Unused placeholder for API compatibility.
 
 Returns:
-Measurement value in base SI units (A or V), or `1.0`/`0.0`
-for output enabled/disabled.
+Measurement value in base SI units (A or V).
 
 Raises:
 ValueError: If `item` is not supported.
@@ -97,34 +95,6 @@ ConnectionError: If the device is not connected.
 Example:
 >>> psu.set\_current(1.5)
 
-### `get_voltage_setpoint()`
-
-Read back the programmed voltage setpoint.
-
-Returns:
-Voltage setpoint in volts.
-
-Raises:
-ValueError: If the returned value cannot be parsed.
-ConnectionError: If the device is not connected.
-
-Example:
->>> vset = psu.get\_voltage\_setpoint()
-
-### `get_current_setpoint()`
-
-Read back the programmed current limit setpoint.
-
-Returns:
-Current limit setpoint in amperes.
-
-Raises:
-ValueError: If the returned value cannot be parsed.
-ConnectionError: If the device is not connected.
-
-Example:
->>> iset = psu.get\_current\_setpoint()
-
 ### `measure_voltage()`
 
 Measure the actual output voltage.
@@ -157,6 +127,11 @@ Example:
 
 Enable or disable the power supply output.
 
+Sends the absolute SCPI command (`:OUTP ON` / `:OUTP OFF`) rather
+than a toggle, so the requested state is applied regardless of the
+current output state. The state is then read back and re-asserted once
+if the device did not report the requested state.
+
 Args:
 state: `True` to enable output, `False` to disable output.
 
@@ -171,25 +146,18 @@ Example:
 
 ### `get_output_state()`
 
-Read back whether the output is enabled.
+Query the current output state.
 
 Returns:
-`True` when output is enabled, `False` when disabled.
+`True` if the output is enabled, `False` otherwise.
 
 Raises:
-ValueError: If the instrument returns an unexpected output-state value.
 ConnectionError: If the device is not connected.
+ValueError: If the device response cannot be parsed.
 
 Example:
->>> is\_on = psu.get\_output\_state()
-
-### `enable_output()`
-
-Enable output power (alias for :meth:`turn_on`).
-
-### `disable_output()`
-
-Disable output power (alias for :meth:`turn_off`).
+>>> psu.get\_output\_state()
+True
 
 ### `turn_on()`
 
