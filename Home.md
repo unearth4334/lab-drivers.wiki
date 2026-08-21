@@ -14,6 +14,7 @@ _Auto-generated from MkDocs render output in the main repository (including mkdo
 
 | Driver | Interface | Instrument type |
 | --- | --- | --- |
+| [BK2831E](bk2831e) | Serial | Digital multimeter |
 | [DL3021](dl3021) | VISA | Electronic load |
 | [DMM6500](dmm6500) | VISA | Digital multimeter |
 | [DP832](dp832) | VISA | DC power supply |

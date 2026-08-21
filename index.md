@@ -8,6 +8,7 @@ This section is intentionally minimal and generated from source docstrings.
 
 | Driver | Module path | Page |
 | --- | --- | --- |
+| BK2831E | `lab_drivers.drivers.serial.BK2831E.BK2831E` | [BK2831E](bk2831e) |
 | BK4055B | `lab_drivers.drivers.visa.BK4055B.BK4055B` | [BK4055B](bk4055b) |
 | DL3021 | `lab_drivers.drivers.visa.DL3021.DL3021` | [DL3021](dl3021) |
 | DMM6500 | `lab_drivers.drivers.visa.DMM6500.DMM6500` | [DMM6500](dmm6500) |
