@@ -16,6 +16,21 @@ Connect to oscilloscope.
 Accepts a VISA resource string (`address`), a bare IP address (`ip`),
 or neither — in which case USB resources are scanned automatically.
 
+### `single()`
+
+Arm the oscilloscope for a single-shot acquisition.
+
+Issues `:SINGle`: the instrument waits for one trigger, captures a
+single acquisition, then stops. Pair with :meth:`is_running` to poll
+for completion before reading a waveform.
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.single()
+
 ### `get_channel_config(channel)`
 
 Return the full configuration of a single analog channel.
@@ -141,6 +156,272 @@ Example:
 >>> acq = scope.get\_acquisition\_config()
 >>> acq["type"], acq["sample\_rate\_hz"]
 ('NORM', 5e9)
+
+### `set_channel_display(channel, on)`
+
+Turn an analog channel's trace on or off.
+
+Args:
+channel: Analog channel index in `1`–`4`.
+on: `True` shows the trace, `False` hides it.
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If `channel` is not in 1-4.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_channel\_display(1, True)
+
+### `set_channel_scale(channel, scale_v_per_div)`
+
+Set an analog channel's vertical scale.
+
+Args:
+channel: Analog channel index in `1`–`4`.
+scale\_v\_per\_div: Vertical scale in volts per division.
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If `channel` is not in 1-4.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_channel\_scale(1, 0.5) # 0.5 V/div
+
+### `set_channel_offset(channel, offset_v)`
+
+Set an analog channel's vertical offset.
+
+Args:
+channel: Analog channel index in `1`–`4`.
+offset\_v: Vertical offset in volts.
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If `channel` is not in 1-4.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_channel\_offset(1, 0.0)
+
+### `set_channel_coupling(channel, coupling)`
+
+Set an analog channel's input coupling.
+
+Args:
+channel: Analog channel index in `1`–`4`.
+coupling: `"AC"` or `"DC"`.
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If `channel` is not in 1-4, or `coupling` is invalid.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_channel\_coupling(1, "DC")
+
+### `set_timebase_scale(scale_s_per_div)`
+
+Set the horizontal (timebase) scale.
+
+Args:
+scale\_s\_per\_div: Horizontal scale in seconds per division.
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_timebase\_scale(1e-6) # 1 µs/div
+
+### `set_timebase_position(position_s)`
+
+Set the horizontal position (delay) of the timebase.
+
+Args:
+position\_s: Horizontal position in seconds; positive moves the
+trigger point left of centre.
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_timebase\_position(0.0)
+
+### `set_timebase_reference(reference)`
+
+Set the on-screen reference point the timebase position is measured from.
+
+Args:
+reference: `"LEFT"`, `"CENT"` (centre) or `"RIGH"` (right).
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If `reference` is not one of the allowed values.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_timebase\_reference("CENT")
+
+### `set_trigger_mode(mode)`
+
+Set the trigger mode.
+
+Args:
+mode: Trigger mode — `"EDGE"` (edge), `"GLIT"` (glitch/pulse
+width), `"PATT"` (pattern), `"TRAN"` (transition) or
+`"TV"` (video).
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If `mode` is not one of the allowed values.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_trigger\_mode("EDGE")
+
+### `set_trigger_sweep(sweep)`
+
+Set the trigger sweep mode.
+
+Args:
+sweep: `"AUTO"` (sweep without a trigger) or `"NORM"` (only
+sweep on a valid trigger).
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If `sweep` is not one of the allowed values.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_trigger\_sweep("NORM")
+
+### `set_trigger_source(channel)`
+
+Set the edge-trigger source to an analog channel.
+
+Args:
+channel: Analog channel index in `1`–`4`.
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If `channel` is not in 1-4.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_trigger\_source(1)
+
+### `set_trigger_slope(slope)`
+
+Set the edge-trigger slope.
+
+Args:
+slope: `"POS"` (rising), `"NEG"` (falling) or `"EITH"`
+(either edge).
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If `slope` is not one of the allowed values.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_trigger\_slope("POS")
+
+### `set_trigger_level(level_v)`
+
+Set the edge-trigger level.
+
+Args:
+level\_v: Trigger level in volts, applied to the current edge source.
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_trigger\_level(1.5)
+
+### `set_trigger_holdoff(holdoff_s)`
+
+Set the trigger holdoff time.
+
+Args:
+holdoff\_s: Holdoff in seconds — the minimum time before the next
+trigger is accepted.
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_trigger\_holdoff(60e-9)
+
+### `set_acquisition_type(acq_type)`
+
+Set the acquisition type.
+
+Args:
+acq\_type: `"NORM"` (normal), `"AVER"` (averaging),
+`"HRES"` (high resolution) or `"PEAK"` (peak detect).
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If `acq_type` is not one of the allowed values.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_acquisition\_type("HRES")
+
+### `set_acquisition_mode(mode)`
+
+Set the acquisition mode.
+
+Args:
+mode: `"RTIM"` (real-time) or `"SEGM"` (segmented).
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If `mode` is not one of the allowed values.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_acquisition\_mode("RTIM")
+
+### `set_averaging(count)`
+
+Enable averaging acquisition over `count` acquisitions.
+
+Selects the `AVERage` acquisition type and sets its count in one
+call, since an averaging count is meaningless without the matching
+type.
+
+Args:
+count: Number of acquisitions to average (2-65536).
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+ValueError: If `count` is outside 2-65536.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.set\_averaging(16)
+
+### `autoscale()`
+
+Automatically scale the timebase and vertical settings to the signal.
+
+Issues `:AUToscale`: the instrument analyses every input with
+activity and picks a timebase, vertical scale and trigger that display
+the signal. Convenient before a measurement of an unknown signal.
+
+Raises:
+ConnectionError: If the driver is not connected to an instrument.
+
+Example:
+>>> scope = KeysightMSOX4154A()
+>>> scope.autoscale()
 
 ### `get_metadata(channels=None)`
 
